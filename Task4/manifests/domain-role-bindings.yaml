@@ -1,0 +1,60 @@
+# Группа *-ops получает developer и ops, группа *-developers — только developer
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: developer-binding, namespace: sales}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: developer}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: sales-developers}
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: sales-ops}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: ops-binding, namespace: sales}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: ops}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: sales-ops}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: developer-binding, namespace: housing}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: developer}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: housing-developers}
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: housing-ops}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: ops-binding, namespace: housing}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: ops}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: housing-ops}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: developer-binding, namespace: finance}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: developer}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: finance-developers}
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: finance-ops}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: ops-binding, namespace: finance}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: ops}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: finance-ops}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: developer-binding, namespace: data}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: developer}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: data-developers}
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: data-ops}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: ops-binding, namespace: data}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: ops}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: data-ops}
