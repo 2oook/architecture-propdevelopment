@@ -1,0 +1,23 @@
+# Роли домена без namespace: create-roles.sh применяет их в каждый домен (-n)
+
+# Приложения домена без секретов и exec
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: developer}
+rules:
+  - apiGroups: ["", apps, batch, autoscaling, networking.k8s.io]
+    resources: [pods, services, configmaps, persistentvolumeclaims, deployments, deployments/scale,
+                replicasets, statefulsets, jobs, cronjobs, horizontalpodautoscalers, ingresses]
+    verbs: ["*"]
+  - apiGroups: [""]
+    resources: [pods/log, events]
+    verbs: [get, list, watch]
+---
+# Дополнение к developer для эксплуатации: секреты, exec, проброс портов
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: ops}
+rules:
+  - apiGroups: [""]
+    resources: [secrets, pods/exec, pods/portforward]
+    verbs: ["*"]

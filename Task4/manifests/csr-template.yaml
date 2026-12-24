@@ -1,0 +1,9 @@
+# create-users.sh подставляет USER_NAME и CSR_BASE64
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata: {name: USER_NAME}
+spec:
+  request: CSR_BASE64
+  signerName: kubernetes.io/kube-apiserver-client
+  expirationSeconds: 31536000
+  usages: [client auth]

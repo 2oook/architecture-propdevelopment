@@ -1,0 +1,41 @@
+# Запрет всего входящего трафика к подам namespace по умолчанию
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-ingress}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+# front-end <-> back-end-api
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: back-end-api-allow}
+spec:
+  podSelector: {matchLabels: {role: back-end-api}}
+  ingress:
+    - from: [{podSelector: {matchLabels: {role: front-end}}}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: front-end-allow}
+spec:
+  podSelector: {matchLabels: {role: front-end}}
+  ingress:
+    - from: [{podSelector: {matchLabels: {role: back-end-api}}}]
+---
+# admin-front-end <-> admin-back-end-api
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: admin-back-end-api-allow}
+spec:
+  podSelector: {matchLabels: {role: admin-back-end-api}}
+  ingress:
+    - from: [{podSelector: {matchLabels: {role: admin-front-end}}}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: admin-front-end-allow}
+spec:
+  podSelector: {matchLabels: {role: admin-front-end}}
+  ingress:
+    - from: [{podSelector: {matchLabels: {role: admin-back-end-api}}}]

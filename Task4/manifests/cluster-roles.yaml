@@ -1,0 +1,36 @@
+# Просмотр ресурсов кластера без секретов
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: cluster-viewer}
+rules:
+  - apiGroups: [""]
+    resources: [pods, pods/log, services, endpoints, configmaps, persistentvolumeclaims, persistentvolumes,
+                events, namespaces, nodes, serviceaccounts, resourcequotas, limitranges]
+    verbs: [get, list, watch]
+  - apiGroups: [apps, batch, autoscaling, networking.k8s.io, policy, storage.k8s.io]
+    resources: ["*"]
+    verbs: [get, list, watch]
+---
+# Настройка кластера. Просмотр группа получает через cluster-viewer
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: cluster-configurator}
+rules:
+  - apiGroups: [""]
+    resources: [namespaces, nodes, persistentvolumes, resourcequotas, limitranges]
+    verbs: ["*"]
+  - apiGroups: [networking.k8s.io]
+    resources: [networkpolicies, ingressclasses]
+    verbs: ["*"]
+  - apiGroups: [storage.k8s.io, scheduling.k8s.io, apiextensions.k8s.io]
+    resources: ["*"]
+    verbs: ["*"]
+---
+# Просмотр всего, включая секреты, без изменений
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: security-auditor}
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: [get, list, watch]

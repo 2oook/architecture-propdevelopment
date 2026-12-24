@@ -1,0 +1,317 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="data-security-mindmap" name="Безопасность данных">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n3" value="&lt;b&gt;Безопасность данных&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1ba1e2;strokeColor=#006EAF;fontColor=#ffffff;fontSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-110" y="674" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;Публичные данные&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-480" y="302" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;strokeWidth=2.5;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Данные компании:&lt;/b&gt;&lt;ul style='margin:4px 0 0 0;padding-left:16px'&gt;&lt;li&gt;Каталог объектов недвижимости на витрине продаж: описания, планировки, цены, статус «свободно / забронировано» (client-mart-estate-app, Kafka)&lt;/li&gt;&lt;li&gt;Информация о жилых комплексах, новости и акции компании&lt;/li&gt;&lt;li&gt;Демо-материалы онлайн-тура: 3D-модели типовых квартир&lt;/li&gt;&lt;li&gt;Контакты и реквизиты компании, публичная оферта, политика обработки ПДн&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="-860" y="252" width="330" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n4" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="&lt;b&gt;Утечка данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;незначительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="0" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n6" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Каталог и новости опубликованы на витрине намеренно.&lt;br&gt;&lt;b&gt;Почему «незначительный»:&lt;/b&gt; Раскрытие не наносит ущерба. Конкуренты и так видят эти данные." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="0" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n8" target="n10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="&lt;b&gt;Потеря данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;незначительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="138" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n6" target="n12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Каталог хранится в client-mart-estate-db, сбой этой БД возможен.&lt;br&gt;&lt;b&gt;Почему «незначительный»:&lt;/b&gt; Каталог восстанавливается из резервной копии. Витрина своих данных не хранит, простой короткий." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="138" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n12" target="n14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" value="&lt;b&gt;Искажение данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="276" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n6" target="n16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n18" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Каталог проходит через client-mart-estate-app, client-crm-app, Kafka и client-mart-app. Ошибка или подмена цены возможна на любом шаге.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; Клиент может потребовать сделку по опубликованной цене. Страдает репутация, но ПДн не затронуты." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="276" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n16" target="n18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n20" value="&lt;b&gt;Некачественные данные&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="414" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n21" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n6" target="n20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n22" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Статус объекта хранится в нескольких системах без единого источника.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; Клиент бронирует уже проданную квартиру. Это прямые жалобы и потеря продаж." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="414" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n23" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n20" target="n22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n24" value="&lt;b&gt;Обесценивание данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;незначительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="552" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n25" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n6" target="n24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n26" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Каталог устаревает, если статусы не обновляются вовремя.&lt;br&gt;&lt;b&gt;Почему «незначительный»:&lt;/b&gt; Публичные данные не дают конкурентного преимущества. Устаревание исправляется обновлением каталога." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="552" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n27" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n24" target="n26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n28" value="&lt;b&gt;Внутренние данные&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-480" y="1066" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n29" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;strokeWidth=2.5;" edge="1" parent="1" source="n3" target="n28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n30" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Данные компании:&lt;/b&gt;&lt;ul style='margin:4px 0 0 0;padding-left:16px'&gt;&lt;li&gt;Графики и история текущего и капитального ремонта ЖК, объявления управляющей компании для жильцов&lt;/li&gt;&lt;li&gt;Внутренние регламенты, бизнес-процессы, оргструктура, справочники&lt;/li&gt;&lt;li&gt;Архитектурная документация, схемы интеграций, конфигурации систем&lt;/li&gt;&lt;li&gt;Обезличенные агрегаты в хранилище данных (Greenplum, S3) и отчёты BI по продажам и услугам&lt;/li&gt;&lt;li&gt;Технические журналы систем без персональных данных&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="-860" y="993" width="330" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="n31" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n28" target="n30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n32" value="&lt;b&gt;Утечка данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="764" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n33" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n30" target="n32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n34" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Схемы интеграций и отчёты BI доступны многим сотрудникам. Хранилище не ограничивает доступ.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; Схемы упрощают атаку, аналитика продаж ценна конкурентам. ПДн здесь нет, поэтому риск не критический." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="764" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n35" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n32" target="n34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n36" value="&lt;b&gt;Потеря данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="902" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n37" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n30" target="n36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n38" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Документацию ведут команды. После смены руководителей передача информации нарушена.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; История ремонтов подтверждает гарантии перед собственниками. Восстановить её трудно, но работа не остановится." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="902" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n39" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n36" target="n38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n40" value="&lt;b&gt;Искажение данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="1040" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n41" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n30" target="n40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n42" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Графики ремонтов и отчёты BI собираются из нескольких систем без контроля целостности.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; Неверный график вызывает жалобы собственников. Неверные отчёты ведут к ошибочным решениям." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="1040" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n43" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n40" target="n42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n44" value="&lt;b&gt;Некачественные данные&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;критический&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="1178" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n45" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n30" target="n44">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n46" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Сырые данные пяти БД попадают в хранилище через CDC без проверки качества. Клиенты дублируются из-за нескольких точек регистрации.&lt;br&gt;&lt;b&gt;Почему «критический»:&lt;/b&gt; Ошибки переходят во все отчёты BI. Это блокирует стратегическую цель — сервисы на BI, ML и AI." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="1178" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n47" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n44" target="n46">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n48" value="&lt;b&gt;Обесценивание данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-1120" y="1316" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n49" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n30" target="n48">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n50" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Данные копятся в хранилище без каталога и владельцев.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; Данными нельзя пользоваться для новых продуктов. Затраты на хранение не окупаются." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="-1600" y="1316" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n51" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n48" target="n50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n52" value="&lt;b&gt;Конфиденциальные данные&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="290" y="302" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n53" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;strokeWidth=2.5;" edge="1" parent="1" source="n3" target="n52">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n54" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Данные компании:&lt;/b&gt;&lt;ul style='margin:4px 0 0 0;padding-left:16px'&gt;&lt;li&gt;ПДн клиентов из регистрации и бронирования: ФИО, телефон, email (auth-db-1, crm-db, client-crm-app)&lt;/li&gt;&lt;li&gt;ПДн собственников и данные об их помещениях (crm-tenant-db)&lt;/li&gt;&lt;li&gt;История бронирований, результаты осмотров и онлайн-туров (client-mart-db, client-tour-db)&lt;/li&gt;&lt;li&gt;Начисления и история оплаты ЖКУ (tenant-core-db)&lt;/li&gt;&lt;li&gt;Данные, которыми обмениваемся с API управляющих компаний; договоры с партнёрами&lt;/li&gt;&lt;li&gt;Данные бухгалтерского учёта (accountant-service-1)&lt;/li&gt;&lt;li&gt;Сырые копии пяти БД в хранилище данных (Greenplum, S3): crm-db, client-mart-db, client-mart-estate-db, tenant-core-db, crm-tenant-db&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="530" y="199" width="330" height="276" as="geometry" />
+        </mxCell>
+        <mxCell id="n55" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n52" target="n54">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n56" value="&lt;b&gt;Утечка данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;критический&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="0" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n57" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n54" target="n56">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n58" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Клиенты уже видят в личном кабинете чужое ФИО. API УК отдаёт ПДн и данные чужих УК. Хранилище не ограничивает доступ.&lt;br&gt;&lt;b&gt;Почему «критический»:&lt;/b&gt; ПДн защищает 152-ФЗ, за утечку грозят оборотные штрафы. Утечка у конкурента показала ущерб для репутации." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="0" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n59" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n56" target="n58">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n60" value="&lt;b&gt;Потеря данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="138" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n61" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n54" target="n60">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n62" value="&lt;b&gt;Почему актуален:&lt;/b&gt; ПДн, бронирования и платежи хранятся в шести БД. Любая из них может отказать.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; Резервное копирование есть, данные восстанавливаются. Потеря свежих записей ведёт к спорам с клиентами." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="138" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n63" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n60" target="n62">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n64" value="&lt;b&gt;Искажение данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;критический&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="276" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n65" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n54" target="n64">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n66" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Карточки клиентов путаются: в кабинете отображается чужое ФИО. Партнёр одной УК может изменить данные другой УК.&lt;br&gt;&lt;b&gt;Почему «критический»:&lt;/b&gt; Неверные данные клиента нарушают 152-ФЗ. Ошибочные начисления ЖКУ дают прямые финансовые потери." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="276" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n67" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n64" target="n66">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n68" value="&lt;b&gt;Некачественные данные&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="414" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n69" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n54" target="n68">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n70" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Клиента регистрируют Keycloak и client-crm-app без координации. Покупатель и собственник ведутся в разных CRM.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; В CRM появляются дубли и противоречия. Данные можно исправить, поэтому риск не критический." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="414" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n71" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n68" target="n70">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n72" value="&lt;b&gt;Обесценивание данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="552" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n73" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n54" target="n72">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n74" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Данные о клиенте разбросаны по системам без единого профиля.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; Нельзя строить персональные сервисы. После утечки клиентская база теряет уникальность." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="552" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n75" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n72" target="n74">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n76" value="&lt;b&gt;Секретные данные&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="290" y="1066" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n77" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;strokeWidth=2.5;" edge="1" parent="1" source="n3" target="n76">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n78" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Данные компании:&lt;/b&gt;&lt;ul style='margin:4px 0 0 0;padding-left:16px'&gt;&lt;li&gt;Расширенная форма бронирования: паспорт, СНИЛС, ИНН, семейное положение&lt;/li&gt;&lt;li&gt;Документы онлайн-сделки: договор, ипотека, банковские реквизиты, данные для госрегистрации через СМЭВ (client-mart-app)&lt;/li&gt;&lt;li&gt;Платёжные данные и токены платёжной системы&lt;/li&gt;&lt;li&gt;Учётные данные: хэши паролей Keycloak, учётные записи Active Directory, ключи API партнёров, сертификаты и ключи подписи СМЭВ&lt;/li&gt;&lt;li&gt;Управление «Умным домом»: замок квартиры, коды доступа&lt;/li&gt;&lt;li&gt;Коммерческая тайна: условия сделок с партнёрами, неопубликованная финансовая отчётность&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="530" y="978" width="330" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="n79" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n76" target="n78">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n80" value="&lt;b&gt;Утечка данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;критический&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="764" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n81" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n78" target="n80">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n82" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Паспорта и данные сделок лежат в client-mart-db. CDC копирует эту БД в хранилище без ограничений доступа.&lt;br&gt;&lt;b&gt;Почему «критический»:&lt;/b&gt; Паспорт и данные сделки позволяют мошенничество с недвижимостью. Ключи открывают все системы, коды замка — квартиру." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="764" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n83" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n80" target="n82">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n84" value="&lt;b&gt;Потеря данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;критический&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="902" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n85" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n78" target="n84">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n86" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Документы сделки и ключи подписи СМЭВ хранятся только в системах компании.&lt;br&gt;&lt;b&gt;Почему «критический»:&lt;/b&gt; Потеря прерывает регистрацию права собственности. Закон обязывает хранить документы сделки." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="902" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n87" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n84" target="n86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n88" value="&lt;b&gt;Искажение данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;критический&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="1040" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n89" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n78" target="n88">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n90" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Реквизиты и данные для госрегистрации проходят через client-crm-app, client-mart-app и СМЭВ.&lt;br&gt;&lt;b&gt;Почему «критический»:&lt;/b&gt; Подмена реквизитов отправляет деньги покупателя мошенникам. Изменение прав «Умного дома» открывает квартиру чужому." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="1040" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n91" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n88" target="n90">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n92" value="&lt;b&gt;Некачественные данные&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;значительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="1178" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n93" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n78" target="n92">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n94" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Клиент вводит паспортные данные вручную в расширенной форме.&lt;br&gt;&lt;b&gt;Почему «значительный»:&lt;/b&gt; Ошибка приостанавливает регистрацию сделки. Госорганы проверяют данные через СМЭВ, поэтому ошибка обнаруживается." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="1178" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n95" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n92" target="n94">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n96" value="&lt;b&gt;Обесценивание данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;Оценка: &lt;b&gt;незначительный&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="1316" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n97" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n78" target="n96">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n98" value="&lt;b&gt;Почему актуален:&lt;/b&gt; Секретные данные нужны только для сделки и доступа.&lt;br&gt;&lt;b&gt;Почему «незначительный»:&lt;/b&gt; Их ценность не зависит от аналитики. Ущерб от компрометации учитывают риски утечки и искажения." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=11;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="1316" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="n99" value="" style="edgeStyle=entityRelationEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#666666;" edge="1" parent="1" source="n96" target="n98">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n100" value="&lt;b&gt;Оценка риска&lt;/b&gt;" style="text;html=1;align=left;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-120" y="824" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n101" value="критический" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="-120" y="854" width="240" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="n102" value="значительный" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="-120" y="888" width="240" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="n103" value="незначительный" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="-120" y="922" width="240" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="n104" value="Классификация — ISO/IEC 27001 / 27002" style="text;html=1;align=left;fontSize=10;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="-120" y="964" width="240" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
